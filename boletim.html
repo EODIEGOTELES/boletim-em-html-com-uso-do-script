@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Média</title>
+</head>
+
+<body>
+    <p id="mensagem"></p>
+    
+    <script>
+        function nota(n) {
+            let x;
+            do {
+                x = parseFloat(prompt(`Nota ${n}:`));
+            } while (isNaN(x) || x < 0 || x > 10);
+            return x;
+        }
+
+        let m = (nota(1) + nota(2) + nota(3) + nota(4)) / 4;
+        let s = m < 5 ? "REPROVADO" : m < 7 ? "EM RECUPERAÇÃO" : "APROVADO";
+        document.getElementById("mensagem").textContent = `Média: ${m.toFixed(2)} - ${s}`;
+    </script>
+</body>
+
+</html>
